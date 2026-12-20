@@ -1,0 +1,27 @@
+
+services:
+  - type: web
+    name: crackgg
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: crackgg-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DB_PATH
+        value: /var/data/crackgg.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FIVEM_INGEST_TOKEN
+        generateValue: true
+      - key: CRACKGG_BOT_TOKEN
+        generateValue: true
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
